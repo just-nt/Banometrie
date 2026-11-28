@@ -757,16 +757,15 @@ p {
   align-items: center;
   gap: 24px 40px;
   margin: 40px 0 56px;
-  padding: 24px;
+  padding: 28px 40px;
 }
 
-/* The logo has its own light background, so it sits in a rounded frame inside the card. */
+/* The logo file is trimmed with a transparent background, so it sits straight on the white card. */
 .team-logo {
-  flex: 1 1 360px;
+  flex: 0 1 240px;
   min-width: 0;
-  max-width: 480px;
+  width: 240px;
   height: auto;
-  border-radius: 12px;
 }
 
 .team-brand-text {
