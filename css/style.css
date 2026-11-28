@@ -1,185 +1,252 @@
-/* Banometru: a notebook-page look (squared paper, red margin, spiral binding, washi tape). */
+/* Banometru: one stylesheet for every page.
+   The look: flat cream paper, navy ink, one blue pen, a yellow highlighter,
+   and a single handwritten note per page. */
+
+/* ---------- Design tokens ---------- */
 
 :root {
   --paper: #fbf8ee;
-  --grid-line: #cfe0ee;
-  --ink: #26324a;
-  --pen: #1f3a8a;
+  --card: #ffffff;
+  --ink: #1b2540;
+  --ink-soft: #3a4560;
   --muted: #4a5670;
-  --red: #e5584f;
-  --yellow: #ffe76a;
-  --pink: #ffb6c8;
+  --pen: #2340b8;
+  --red-pen: #c23a31;
+  --highlight: #ffe45c;
   --mint: #a8e6cf;
+  --pink: #ffb6c8;
+  --sky: #cfe0ee;
+  --chip: #f1eee2;
 
-  --font-handwriting: "Caveat", cursive;
-  --font-body: "Patrick Hand", "Comic Sans MS", sans-serif;
+  --font-main: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
 
-  /* Slightly uneven corners so buttons look hand-cut, not perfectly rounded. */
-  --wobbly-corners: 14px 20px 12px 22px / 20px 12px 22px 14px;
-  --soft-shadow: 6px 6px 0 rgba(38, 50, 74, 0.15);
+  --page-width: 1120px;
+  --gutter: 24px;
+  --border: 2px solid var(--ink);
+  --hard-shadow: 5px 5px 0 var(--ink);
 }
 
-* {
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--ink);
   background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-main);
+  font-size: 17px;
+  line-height: 1.5;
 }
 
 a {
-  color: var(--ink);
+  color: var(--pen);
 }
 
 a:hover {
-  color: #b4234f;
+  color: var(--ink);
+}
+
+img,
+svg {
+  display: block;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-handwriting);
-  font-weight: 700;
-  line-height: 1.1;
   margin: 0;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 p {
   margin: 0;
 }
 
-/* ---------- The notebook page ---------- */
-
-.page {
-  position: relative;
-  min-height: 100vh;
-  overflow: hidden;
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* Spiral binding: a thin metal wire that disappears into a small dark hole. */
-.binding {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 44px;
-  background-image:
-    linear-gradient(to bottom, transparent 16px, #9aa3b2 16px, #f4f6fa 19px, #7e8798 23px, transparent 23px),
-    radial-gradient(circle at 32px 20px, #4b4436 0 4px, #cfc6ae 4px 6px, transparent 6px);
-  background-size: 32px 56px, 40px 56px;
-  background-repeat: repeat-y;
-}
-
-/* When binding.js has drawn the real coils, the simple fallback drawing above is not needed. */
-.binding.has-coils {
-  background-image: none;
-}
-
-.coil {
-  display: block;
-  width: 100%;
-  height: 56px;
-}
-
-.coil-shadow {
-  opacity: 0.26;
-  filter: blur(2px);
-}
-
-.margin-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: clamp(48px, 7vw, 100px);
-  width: 6px;
-  border-left: 2px solid var(--red);
-  border-right: 2px solid var(--red);
-  opacity: 0.65;
-}
-
-.content {
-  position: relative;
-  max-width: 1240px;
+/* Keeps content in one centered column with side gutters. */
+.wrap {
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 24px clamp(16px, 4vw, 48px) 48px clamp(72px, 10vw, 140px);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
-main > section {
-  margin-top: 56px;
+.eyebrow {
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-/* ---------- Navigation ---------- */
+.lead {
+  margin-top: 28px;
+  font-size: clamp(19px, 2vw, 22px);
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
 
-.site-nav {
+/* The handwritten note. Use it once per page, it is the "voice" of the site. */
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  color: var(--pen);
+  line-height: 1.1;
+}
+
+/* A highlighter stroke behind the lower part of a word. */
+.hl {
+  padding: 0 4px;
+  background: linear-gradient(transparent 55%, var(--highlight) 55%, var(--highlight) 92%, transparent 92%);
+}
+
+.fill-highlight {
+  fill: var(--highlight);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Header and navigation ---------- */
+
+.site-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+  padding-top: 24px;
+  padding-bottom: 24px;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--font-handwriting);
-  font-weight: 700;
-  font-size: 44px;
-  line-height: 1;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
   text-decoration: none;
+}
+
+.brand span {
   color: var(--pen);
 }
 
 .nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 8px;
 }
 
-.nav-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 2px dashed var(--ink);
-  border-radius: var(--wobbly-corners);
+.nav-links > a:not(.nav-banut) {
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
   text-decoration: none;
 }
 
-.nav-links a[aria-current="page"] {
-  background: var(--yellow);
-  border-style: solid;
-  transform: rotate(-2deg);
+.nav-links > a:not(.nav-banut):hover {
+  background: var(--chip);
+}
+
+.nav-links > a[aria-current="page"],
+.nav-links > a[aria-current="page"]:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nav-divider {
+  width: 2px;
+  height: 28px;
+  margin: 0 4px;
+  background: rgba(27, 37, 64, 0.18);
+}
+
+/* Shared by the Bănuț pill and the search button: outlined pills. */
+.nav-banut,
+.search-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: var(--border);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-banut {
+  gap: 8px;
+  padding: 0 16px 0 10px;
+  background: var(--highlight);
+  font-weight: 700;
+}
+
+.nav-banut:hover {
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.search-open {
+  gap: 10px;
+  padding: 0 8px 0 14px;
+  background: var(--card);
+  font-weight: 600;
+}
+
+.search-open:hover {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.search-open kbd {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Search needs JavaScript, so its button only shows when JS runs. */
+.search-open {
+  display: none;
+}
+
+.has-js .search-open {
+  display: inline-flex;
 }
 
 .menu-toggle {
   display: none;
   width: 48px;
   height: 48px;
-  padding: 0;
   align-items: center;
   justify-content: center;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--card);
   cursor: pointer;
-  background: var(--yellow);
-  border: 2px solid var(--ink);
-  border-radius: var(--wobbly-corners);
-  box-shadow: 3px 3px 0 rgba(38, 50, 74, 0.25);
 }
 
-.menu-toggle .icon-close {
-  display: none;
-}
-
+.menu-toggle .icon-close,
 .menu-toggle[aria-expanded="true"] .icon-open {
   display: none;
 }
@@ -188,210 +255,355 @@ main > section {
   display: block;
 }
 
-/* ---------- Shared pieces ---------- */
-
-.highlight-yellow,
-.highlight-pink {
-  padding-right: 8px;
-}
-
-.highlight-yellow {
-  background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%);
-}
-
-.highlight-pink {
-  background: linear-gradient(transparent 58%, var(--pink) 58%, var(--pink) 92%, transparent 92%);
-}
-
-.page-title {
-  font-size: clamp(56px, 9vw, 96px);
-  line-height: 1;
-  color: var(--pen);
-}
-
-.squiggle {
-  display: block;
-  margin-top: 4px;
-}
-
-.section-title {
-  font-size: clamp(44px, 6vw, 60px);
-  color: var(--pen);
-}
-
-.intro {
-  margin-top: 16px;
-  max-width: 640px;
-  font-size: 22px;
-}
+/* ---------- Buttons ---------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
   min-height: 52px;
-  padding: 0 28px;
-  border-radius: var(--wobbly-corners);
-  font-size: 22px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .btn-primary {
   background: var(--pen);
   color: #ffffff;
-  box-shadow: 4px 4px 0 rgba(38, 50, 74, 0.25);
 }
 
 .btn-primary:hover {
+  background: var(--ink);
   color: #ffffff;
-  opacity: 0.9;
 }
 
-.btn-dashed {
-  border: 2px dashed var(--ink);
-  background: var(--paper);
+.btn-outline {
+  border: var(--border);
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  background: var(--card);
+  color: var(--ink);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.btn-dark:hover {
+  color: var(--highlight);
 }
 
 .btn-yellow {
-  background: var(--yellow);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 rgba(38, 50, 74, 0.25);
+  background: var(--highlight);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.btn-yellow:hover {
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--card);
 }
 
 .button-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
+  margin-top: 40px;
 }
 
-/* A strip of washi tape. Colour and tilt are set per element with --tape and --tilt. */
-.tape {
-  position: absolute;
-  top: -13px;
-  left: 50%;
-  width: 96px;
-  height: 26px;
-  margin-left: -48px;
-  transform: rotate(var(--tilt, 0deg));
-  background: repeating-linear-gradient(45deg, var(--tape) 0 9px, rgba(255, 255, 255, 0.6) 9px 18px);
-}
-
-/* ---------- Home ---------- */
+/* ---------- Hero ---------- */
 
 .hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 56px;
-}
-
-.hero-text {
-  flex: 1 1 460px;
-  min-width: 0;
-}
-
-.hero-card-wrap {
-  flex: 1 1 340px;
-  min-width: 0;
-  display: flex;
-  justify-content: center;
-}
-
-.tag {
-  display: inline-block;
-  padding: 6px 22px;
-  background: rgba(255, 182, 200, 0.85);
-  transform: rotate(-2deg);
-  font-size: 18px;
-  letter-spacing: 0.04em;
+  position: relative;
+  padding-top: 72px;
+  padding-bottom: 104px;
 }
 
 .hero h1 {
-  margin: 20px 0 16px;
-  font-size: clamp(72px, 12vw, 148px);
+  font-size: clamp(48px, 9vw, 120px);
   line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.hero-home h1 {
+  max-width: 11ch;
+}
+
+.hero-home .lead {
+  margin-top: 32px;
+  max-width: 34ch;
+}
+
+/* Small doodles drawn in the hero margins. They are decoration only. */
+.doodle {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Scroll cue: a thin track with a short blue bar sliding down inside it. */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.scroll-cue.is-hidden {
+  opacity: 0;
+}
+
+.scroll-track {
+  position: relative;
+  width: 2px;
+  height: 36px;
+  border-radius: 2px;
+  background: rgba(27, 37, 64, 0.16);
+  overflow: hidden;
+}
+
+.scroll-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--pen);
+  animation: scroll-cue 1.8s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+.scroll-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* The bar starts above the track and ends below it, so it seems to flow through. */
+@keyframes scroll-cue {
+  from {
+    transform: translateY(-12px);
+  }
+  to {
+    transform: translateY(36px);
+  }
+}
+
+/* ---------- Home: golden rule band ---------- */
+
+.rule-band {
+  border-top: var(--border);
+  border-bottom: var(--border);
+  background: var(--card);
+}
+
+.rule-band .wrap {
+  padding-top: 56px;
+  padding-bottom: 64px;
+}
+
+.rule-band h2 {
+  margin-bottom: 28px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  font-size: clamp(36px, 6.4vw, 84px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.formula .operator {
+  color: var(--red-pen);
+}
+
+.formula .result {
+  display: inline-block;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--highlight);
+  transform: rotate(-1.5deg);
+}
+
+.formula-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
   color: var(--pen);
 }
 
-.hero-lead {
-  margin-bottom: 32px;
-  max-width: 520px;
-  font-size: 24px;
+.formula-note .hand {
+  font-size: 30px;
 }
 
-.equation-card {
-  position: relative;
-  max-width: 420px;
-  padding: 40px 32px 28px;
-  background: #ffffff;
-  border: 2px solid var(--ink);
-  border-radius: 6px;
-  transform: rotate(2deg);
-  box-shadow: 8px 8px 0 rgba(38, 50, 74, 0.15);
+/* ---------- Home: goals ---------- */
+
+.section {
+  padding-top: 96px;
+  padding-bottom: 72px;
 }
 
-.equation-label {
-  margin-bottom: 8px;
-  font-size: 18px;
-  color: var(--muted);
-}
-
-.equation {
-  font-family: var(--font-handwriting);
-  font-weight: 700;
-  font-size: 44px;
-  line-height: 1.3;
-}
-
-.equation span {
-  padding: 0 8px;
-}
-
-.equation-note {
-  margin-top: 16px;
+.section-head {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 18px;
-  color: var(--muted);
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 40px;
 }
 
-.equation-note svg {
-  flex: none;
+.section-head h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
 }
 
-.note-grid {
-  margin-top: 40px;
+.section-head p {
+  font-size: 19px;
+  color: var(--ink-soft);
+  max-width: 32ch;
+}
+
+.goal-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 32px;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.note {
-  position: relative;
-  display: block;
-  padding: 36px 24px 24px;
-  background: var(--note-bg);
-  text-decoration: none;
-  transform: rotate(var(--note-tilt, 0deg));
-  box-shadow: 5px 5px 0 rgba(38, 50, 74, 0.15);
+.card {
+  border: var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--hard-shadow);
 }
 
-.note-number {
-  font-family: var(--font-handwriting);
-  font-weight: 700;
-  font-size: 44px;
+.goal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+.goal-number {
+  font-size: 56px;
+  font-weight: 800;
   line-height: 1;
-  color: #b4234f;
+  color: var(--pen);
 }
 
-.note h3 {
-  margin: 4px 0 8px;
+.goal-card h3 {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.goal-card p {
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+/* ---------- Home: Bănuț card ---------- */
+
+.banut-section {
+  padding-top: 32px;
+  padding-bottom: 40px;
+}
+
+.banut-card {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px 48px;
+  padding: 48px;
+  border: var(--border);
+  border-radius: 24px;
+  background: var(--mint);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.banut-card .hand {
+  position: absolute;
+  top: -46px;
+  right: 56px;
   font-size: 34px;
+  transform: rotate(4deg);
 }
 
-.note p {
+.banut-mascot {
+  flex: 0 0 auto;
+  transform: rotate(-4deg);
+}
+
+.banut-text {
+  flex: 999 1 360px;
+  min-width: 0;
+}
+
+.banut-text .label {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.banut-text h2 {
+  margin-bottom: 10px;
+  font-size: clamp(44px, 6vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.banut-text .motto {
   font-size: 19px;
+  max-width: 40ch;
+}
+
+.banut-text .aside {
+  margin-top: 6px;
+  font-family: var(--font-hand);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* ---------- Download band ---------- */
+
+.download-section {
+  padding-top: 24px;
+  padding-bottom: 96px;
 }
 
 .download-band {
@@ -400,517 +612,542 @@ main > section {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 32px;
-  background: rgba(255, 255, 255, 0.85);
-  border: 3px dashed var(--ink);
-  border-radius: 10px;
-}
-
-.download-band .band-text {
-  flex: 1 1 320px;
-  min-width: 0;
+  padding: 48px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .download-band h2 {
-  margin-bottom: 4px;
-  font-size: 44px;
-  color: var(--pen);
+  margin-bottom: 8px;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .download-band p {
-  font-size: 21px;
-}
-
-/* ---------- Team ---------- */
-
-.team-grid {
-  margin-top: 64px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 48px 28px;
-}
-
-.polaroid {
-  position: relative;
-  padding: 16px 16px 20px;
-  background: #ffffff;
-  transform: rotate(var(--tilt, 0deg));
-  box-shadow: var(--soft-shadow);
-}
-
-.polaroid .tape {
-  transform: rotate(var(--tape-tilt, 0deg));
-}
-
-.photo {
-  aspect-ratio: 1 / 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #e8e4d9;
-  color: var(--muted);
   font-size: 18px;
+  color: #d7dce8;
 }
 
-.polaroid h2 {
-  margin-top: 12px;
-  font-size: 34px;
+/* ---------- Objectives page ---------- */
+
+.hero-objectives {
+  padding-top: 64px;
+  padding-bottom: 96px;
 }
 
-.polaroid p {
-  color: var(--muted);
+.hero-objectives h1 {
+  font-size: clamp(48px, 8vw, 104px);
 }
 
-/* ---------- Objectives ---------- */
-
-.subject {
-  font-size: 22px;
-  color: var(--muted);
+.goal-list {
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border);
 }
 
-.subject span {
-  padding: 0 8px;
-  border-bottom: 2px solid var(--ink);
-  color: var(--ink);
-}
-
-.objective-list {
-  max-width: 880px;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-.objective {
-  position: relative;
+.goal-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
-  padding: 32px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid var(--ink);
-  border-radius: var(--wobbly-corners);
-  box-shadow: var(--soft-shadow);
+  gap: 24px 48px;
+  padding: 48px 0;
+  border-bottom: var(--border);
 }
 
-.objective .tape {
-  left: auto;
-  right: 48px;
-  margin-left: 0;
+.goal-row-number {
+  flex: 0 0 auto;
+  width: 120px;
+  font-size: 120px;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--pen);
 }
 
-.objective-head {
-  display: contents;
-}
-
-.objective-number {
-  flex: 0 0 72px;
-  width: 72px;
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--number-bg);
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-  font-family: var(--font-handwriting);
-  font-weight: 700;
-  font-size: 48px;
-  line-height: 1;
-}
-
-.objective-body {
-  flex: 1 1 360px;
+.goal-row-body {
+  flex: 999 1 480px;
   min-width: 0;
-}
-
-.objective h2 {
-  margin-bottom: 8px;
-  font-size: 42px;
-}
-
-.objective-description {
-  margin-bottom: 16px;
-}
-
-.objective-measure {
   display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  color: var(--muted);
+  flex-direction: column;
+  gap: 16px;
 }
 
-.objective-measure svg {
-  flex: none;
-  margin-top: 3px;
+.goal-row-body h2 {
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 800;
+  line-height: 1.05;
 }
 
-/* ---------- 404 page: the error is "corrected" like a homework answer ---------- */
+.goal-row-body > p {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
 
-.error-code {
-  position: relative;
+.measure {
+  margin-top: 8px;
+  padding: 18px 22px;
+  border: var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  max-width: 62ch;
+}
+
+.measure-label {
   display: inline-block;
-  margin: 28px 0 8px 24px;
-}
-
-.error-number {
-  position: relative;
-  display: inline-block;
-}
-
-.hero .error-code h1 {
-  margin: 0;
-  font-size: clamp(110px, 14vw, 168px);
-  line-height: 0.95;
-}
-
-/* The red pen circle drawn around the number; it stretches to fit however big the number is. */
-.error-circle {
-  position: absolute;
-  left: -26px;
-  top: -18px;
-  width: calc(100% + 52px);
-  height: calc(100% + 36px);
-  pointer-events: none;
-}
-
-.teacher-note {
-  font-family: var(--font-handwriting);
+  margin-bottom: 6px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--highlight);
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1;
-  color: #c0392b;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.next-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 72px;
+  padding-bottom: 96px;
+}
+
+.next-step .hand {
+  font-size: 34px;
+  transform: rotate(-2deg);
+}
+
+/* ---------- Team page ---------- */
+
+.team-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.team-title h1 {
+  font-size: clamp(48px, 8vw, 104px);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.team-title .hand {
+  margin-bottom: 10px;
+  font-size: 36px;
+  transform: rotate(-6deg);
+}
+
+.team-page {
+  padding-top: 64px;
+  padding-bottom: 96px;
+}
+
+.team-page .lead {
+  margin-bottom: 56px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each card is pinned at a slightly different angle, like photos on a board. */
+.member {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 14px 20px;
   transform: rotate(var(--tilt, 0deg));
 }
 
-.error-code .teacher-note {
-  position: absolute;
-  left: calc(100% + 34px);
-  top: 8px;
-  width: 190px;
-  font-size: 38px;
-  --tilt: 7deg;
-}
-
-.error-lead {
-  margin: 28px 0 32px;
-  max-width: 520px;
-  font-size: 24px;
-}
-
-.problem-label {
-  margin-bottom: 8px;
-  font-size: 18px;
-  color: var(--muted);
-}
-
-.problem-text {
-  margin-bottom: 18px;
-  font-family: var(--font-handwriting);
+.member-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: var(--photo-bg, var(--highlight));
+  font-size: 15px;
   font-weight: 700;
-  font-size: 38px;
+  letter-spacing: 0.06em;
+}
+
+.member h2 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
-.answer-line {
+.member p {
+  margin-top: 4px;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+/* ---------- 404 page ---------- */
+
+.not-found {
+  padding-top: 64px;
+  padding-bottom: 96px;
+}
+
+.not-found .big-number {
+  font-size: clamp(120px, 22vw, 260px);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.not-found h1 {
+  margin-top: 24px;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+}
+
+.not-found .hand {
+  margin-top: 12px;
+  font-size: 30px;
+  transform: rotate(-2deg);
+}
+
+.suggestion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestion {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 22px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.suggestion:hover {
+  color: var(--ink);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.suggestion strong {
   font-size: 21px;
 }
 
-.answer-line span {
-  flex: 1;
-  height: 1em;
-  border-bottom: 2px dashed var(--ink);
-}
-
-.problem-card .teacher-note {
-  margin-top: 16px;
-  font-size: 32px;
-  line-height: 1.1;
-  --tilt: -3deg;
-}
-
-@media (max-width: 700px) {
-  .hero .error-code h1 {
-    font-size: 128px;
-  }
-
-  .error-code {
-    margin: 28px 0 0 14px;
-  }
-
-  .error-circle {
-    left: -18px;
-    top: -14px;
-    width: calc(100% + 36px);
-    height: calc(100% + 28px);
-  }
-
-  .error-code .teacher-note {
-    position: static;
-    width: auto;
-    margin: 14px 0 0 76px;
-    font-size: 34px;
-  }
-
-  .error-lead {
-    margin: 20px 0 24px;
-    font-size: 21px;
-  }
-
-  .problem-text {
-    font-size: 32px;
-  }
-
-  .problem-card .teacher-note {
-    font-size: 28px;
-  }
-}
-
-/* ---------- Doodles: small hand-drawn decorations attached to the element they sit on ---------- */
-
-.has-doodles {
-  position: relative;
-}
-
-.doodle {
-  position: absolute;
-  pointer-events: none;
-  transform: rotate(var(--tilt, 0deg));
-}
-
-.doodle-label {
-  font-family: var(--font-handwriting);
-  font-weight: 700;
-  font-size: 44px;
-  color: #b4234f;
-}
-
-/* Side doodles sit outside the objective cards, so they need a wide screen. */
-@media (max-width: 1200px) {
-  .doodle-side {
-    display: none;
-  }
-}
-
-@media (max-width: 700px) {
-  .doodle-large {
-    display: none;
-  }
+.suggestion span {
+  color: var(--ink-soft);
 }
 
 /* ---------- Footer ---------- */
 
 .site-footer {
-  margin-top: 80px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 18px;
+  border-top: var(--border);
 }
 
-/* ---------- Phone layout ---------- */
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
 
-@media (max-width: 700px) {
-  body {
-    font-size: 19px;
-  }
+.site-footer .brand {
+  font-size: 16px;
+}
 
-  .binding {
-    width: 32px;
-    background-image:
-      linear-gradient(to bottom, transparent 16px, #9aa3b2 16px, #f4f6fa 19px, #7e8798 23px, transparent 23px),
-      radial-gradient(circle at 26px 20px, #4b4436 0 3.5px, #cfc6ae 3.5px 5px, transparent 5px);
-    background-size: 26px 56px, 32px 56px;
-  }
+.site-footer .hand {
+  font-size: 24px;
+}
 
-  .margin-line {
-    left: 42px;
-    width: 5px;
-  }
+/* ---------- Search dialog ---------- */
 
-  .content {
-    padding: 16px 16px 32px 62px;
-  }
+.search-dialog {
+  width: min(680px, calc(100% - 32px));
+  max-height: calc(100% - 120px);
+  margin: 88px auto auto;
+  padding: 0;
+  border: var(--border);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  overflow: visible;
+}
 
-  main > section {
-    margin-top: 44px;
-  }
+.search-dialog::backdrop {
+  background: rgba(27, 37, 64, 0.55);
+}
 
-  .brand {
-    font-size: 40px;
-  }
+.search-dialog .hand {
+  position: absolute;
+  top: -42px;
+  left: 24px;
+  font-size: 32px;
+  color: var(--highlight);
+  transform: rotate(-3deg);
+}
 
-  /* Hide the links behind the hamburger only when JavaScript is available to open them. */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 20px;
+  border-bottom: var(--border);
+}
+
+.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+.search-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.search-body {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 10px 8px 8px;
+}
+
+.search-heading {
+  margin: 6px 12px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 12px 16px;
+}
+
+.search-chip {
+  min-height: 44px;
+  padding: 0 18px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-chip:hover {
+  background: var(--highlight);
+}
+
+.search-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background: #f6f3e6;
+  color: var(--ink);
+  outline: none;
+}
+
+.search-result:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--pen);
+}
+
+.search-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: var(--border);
+  border-radius: 12px;
+  background: var(--badge-bg, var(--paper));
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.search-result-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.search-result-kind {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.search-result-title {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.search-result-snippet {
+  display: block;
+  font-size: 15px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-empty {
+  padding: 28px 12px 32px;
+  text-align: center;
+}
+
+.search-empty .hand {
+  position: static;
+  font-size: 38px;
+  color: var(--pen);
+  transform: none;
+}
+
+.search-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px 20px;
+  border-top: var(--border);
+  border-radius: 0 0 18px 18px;
+  background: var(--paper);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.search-footer kbd {
+  padding: 2px 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+  font-family: inherit;
+  font-weight: 700;
+}
+
+/* ---------- Phones and small tablets ---------- */
+
+@media (max-width: 900px) {
   .has-js .menu-toggle {
-    display: flex;
+    display: inline-flex;
   }
 
+  /* With JS the menu folds behind the hamburger button. */
   .has-js .nav-links {
     display: none;
     width: 100%;
     flex-direction: column;
-    gap: 8px;
-    padding: 14px;
-    background: #ffffff;
-    border: 2px solid var(--ink);
-    border-radius: var(--wobbly-corners);
-    box-shadow: 5px 5px 0 rgba(38, 50, 74, 0.15);
+    align-items: stretch;
   }
 
   .has-js .nav-links.is-open {
     display: flex;
   }
 
-  .hero {
-    gap: 40px;
+  .has-js .nav-divider {
+    width: 100%;
+    height: 2px;
+    margin: 4px 0;
   }
 
-  .hero h1 {
-    font-size: 72px;
-  }
-
-  .hero-lead {
-    font-size: 21px;
-  }
-
-  .button-row {
-    flex-direction: column;
-  }
-
-  .equation {
-    font-size: 36px;
-  }
-
-  .download-band {
-    padding: 24px 20px;
-  }
-
-  .download-band h2 {
-    font-size: 38px;
-  }
-
-  .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 16px;
-  }
-
-  .polaroid {
-    padding: 10px 10px 14px;
-  }
-
-  .polaroid h2 {
-    margin-top: 8px;
-    font-size: 26px;
-  }
-
-  .polaroid p {
-    font-size: 17px;
-  }
-
-  .objective {
-    padding: 24px 20px 20px;
-    gap: 12px;
-  }
-
-  .objective-number {
-    flex-basis: 48px;
-    width: 48px;
-    height: 48px;
-    font-size: 34px;
-  }
-
-  .objective h2 {
-    font-size: 34px;
-  }
-
-  .objective-body {
-    flex-basis: 100%;
+  .has-js .nav-banut,
+  .has-js .search-open {
+    justify-content: center;
   }
 }
 
-/* ---------- Entrance effect: a soft shadow lifts and the page content rises into place ---------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  /* A gentle dark veil over the whole page that fades away, like a lamp slowly turning on. */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    pointer-events: none;
-    background: radial-gradient(ellipse at center, rgba(38, 50, 74, 0.18) 0%, rgba(38, 50, 74, 0.42) 100%);
-    animation: veil-lifts 1.2s ease-out forwards;
+@media (max-width: 720px) {
+  /* Big doodles would cover the text on narrow screens. */
+  .doodle-large {
+    display: none;
   }
 
-  .site-header,
-  .site-footer {
-    animation: fade-in 0.8s ease-out both;
+  .banut-card,
+  .download-band {
+    padding: 32px 24px;
   }
 
-  /* Each section starts a little later than the one before, so the page "writes itself" top to bottom. */
-  main > section {
-    animation: rise-in 0.9s ease-out both;
+  .goal-row-number {
+    font-size: 88px;
+    width: auto;
   }
 
-  main > section:nth-child(1) { animation-delay: 0.1s; }
-  main > section:nth-child(2) { animation-delay: 0.25s; }
-  main > section:nth-child(3) { animation-delay: 0.4s; }
-  main > section:nth-child(4) { animation-delay: 0.55s; }
+  .search-footer {
+    display: none;
+  }
+}
 
-  /* The binding settles in: each coil swings into place one after another, and its shadow
-     fades in a moment later, so the metal looks rounded. */
-  .coil {
-    transform-origin: 0 50%;
-    animation: coil-swings-in 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-    animation-delay: calc(var(--i) * 70ms);
+@media (prefers-reduced-motion: reduce) {
+  .scroll-thumb {
+    animation: none;
+    transform: translateY(12px);
   }
 
-  .coil-shadow {
-    animation: coil-shadow-fades-in 1s ease-out both;
-    animation-delay: calc(var(--i) * 70ms + 250ms);
-  }
-
-  @keyframes coil-swings-in {
-    from {
-      opacity: 0;
-      transform: translateX(-28px) rotate(-12deg);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes coil-shadow-fades-in {
-    from {
-      opacity: 0;
-      transform: translate(6px, 10px);
-    }
-    to {
-      opacity: 0.26;
-      transform: none;
-    }
-  }
-
-  @keyframes veil-lifts {
-    from { opacity: 1; }
-    to { opacity: 0; }
-  }
-
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes rise-in {
-    from {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .suggestion:hover {
+    transform: none;
   }
 }
