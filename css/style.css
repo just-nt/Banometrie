@@ -750,8 +750,45 @@ p {
   padding-bottom: 96px;
 }
 
-.team-page .lead {
-  margin-bottom: 56px;
+/* The team's name and logo, between the page title and the member cards. */
+.team-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+  margin: 40px 0 56px;
+  padding: 24px;
+}
+
+/* The logo has its own light background, so it sits in a rounded frame inside the card. */
+.team-logo {
+  flex: 1 1 360px;
+  min-width: 0;
+  max-width: 480px;
+  height: auto;
+  border-radius: 12px;
+}
+
+.team-brand-text {
+  flex: 999 1 260px;
+}
+
+.team-brand-text .eyebrow {
+  margin-bottom: 10px;
+}
+
+.team-brand-text h2 {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+}
+
+.team-motto {
+  margin-top: 12px;
+  font-family: var(--font-hand);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--pen);
 }
 
 .team-grid {
@@ -782,6 +819,13 @@ p {
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.06em;
+}
+
+/* A real photo fills the square spot; extra edges are cropped instead of stretched. */
+img.member-photo {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
 }
 
 .member h2 {

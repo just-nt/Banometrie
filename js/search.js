@@ -7,7 +7,7 @@
 const SEARCH_ENTRIES = [
   { kind: "Pagină", badge: "A", title: "Acasă", path: "", text: "Banii, pe limba noastră. Regula de aur: venit minus cheltuieli egal economii." },
   { kind: "Pagină", badge: "O", title: "Obiectivele noastre", path: "objective/", text: "Patru obiective pe care le putem explica într-un atelier și măsura." },
-  { kind: "Pagină", badge: "E", title: "Echipa noastră", path: "team/", text: "Cine suntem și ce face fiecare în proiect." },
+  { kind: "Pagină", badge: "E", title: "Echipa noastră", path: "team/", text: "Navardi Financial: cine suntem și ce face fiecare. Banii tăi, viitorul tău!" },
   { kind: "Aplicație", badge: "B", color: "var(--mint)", title: "Bănuț", path: "#banut", text: "Aplicația noastră. Fii independent financiar de când ești licean." },
   { kind: "Obiectiv 1", badge: "1", color: "var(--highlight)", title: "Înțelegem banii", path: "objective/", text: "Venituri, cheltuieli și un buget lunar simplu. Nevoi și dorințe." },
   { kind: "Obiectiv 2", badge: "2", color: "var(--highlight)", title: "Economisim pentru un scop concret", path: "objective/", text: "Un scop realist, o sumă fixă pusă deoparte, economii pas cu pas." },
