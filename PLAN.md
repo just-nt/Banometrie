@@ -5,7 +5,7 @@ Pages there: Acasă, Obiective, Echipa, Căutare.
 
 ## Open questions (answer before building)
 
-- [ ] **Bănuț URL**: where the app lives (store link or web app). All "Bănuț" links use it.
+- [x] **Bănuț URL**: https://banut-nine.vercel.app/ (nav pill and the "Deschide Bănuț" button, new tab).
 - [ ] **Presentation file**: put the `.pptx` in `downloads/` and name it.
 - [ ] **Team**: names, roles, photos (or keep placeholders for now).
 - [ ] **Domain**: keep `*.vercel.app` or connect a custom domain.
