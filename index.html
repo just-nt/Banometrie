@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Banometru - Educație financiară pentru adolescenți</title>
-  <meta name="description" content="Banometru: obiectivele noastre pentru o educație financiară mai bună în rândul adolescenților.">
+  <meta name="description" content="Echipa Navardis din Suceava prezintă aplicația Bănuț și clubul prin care elevii învață să fie independenți financiar încă din liceu.">
   <link rel="icon" href="img/banut-head.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <!-- Tells the stylesheet that JavaScript is available (hamburger menu, search). -->
   <script>document.documentElement.classList.add("has-js");</script>
 </head>
@@ -23,8 +23,12 @@
     </button>
     <nav class="nav-links" id="nav-links" aria-label="Meniu principal">
       <a href="./" aria-current="page">Acasă</a>
-      <a href="objective/">Obiective</a>
-      <a href="team/">Echipa</a>
+      <a href="./problema/">Problema</a>
+      <a href="./solutia/">Soluția</a>
+      <a href="./experienta/">Un an cu Bănuț</a>
+      <a href="./buget/">Buget</a>
+      <a href="./objective/">Rezultate</a>
+      <a href="./team/">Echipa</a>
       <span class="nav-divider" aria-hidden="true"></span>
       <a class="nav-banut" href="https://banut-nine.vercel.app/" target="_blank" rel="noopener">
         <img src="img/banut-head.svg" alt="" width="26" height="30">
@@ -40,7 +44,7 @@
   </header>
 
   <main>
-    <section class="hero hero-home wrap">
+    <section class="hero hero-home wrap" aria-labelledby="titlu">
       <svg class="doodle doodle-large" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="top: 56px; right: 9%; transform: rotate(12deg)">
         <path d="M32 8v12M32 44v12M8 32h12M44 32h12M15 15l8 8M41 41l8 8M49 15l-8 8M23 41l-8 8" fill="none" stroke="#2340B8" stroke-width="3" stroke-linecap="round"/>
       </svg>
@@ -52,21 +56,58 @@
         <path d="M114 18l7-9M122 32l10-2M104 10l1-9" fill="none" stroke="#2340B8" stroke-width="3" stroke-linecap="round"/>
       </svg>
 
-      <p class="eyebrow">Concursul Banometru · educație financiară</p>
-      <h1>Banii, pe <span class="hl">limba</span> noastră.</h1>
-      <p class="lead">Vrem ca adolescenții să înțeleagă banii și să ia decizii bune — fără cuvinte complicate.</p>
+      <p class="eyebrow">Caravana de Educație Financiară · Banometru – ING Bank România &amp; FNaP ProEdu</p>
+      <h1 id="titlu">Banii tăi, <span class="hl">viitorul</span> tău!</h1>
+      <p class="lead">Suntem echipa Navardis, cinci elevi de la Colegiul Național „Ștefan cel Mare” din Suceava. Credem că independența financiară vine direct din educație financiară, și că trebuie să înceapă acum, din liceu.</p>
       <div class="button-row">
-        <a class="btn btn-primary" href="objective/">
-          Vezi obiectivele
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="btn btn-outline" href="#prezentare">Descarcă prezentarea</a>
+        <a class="btn btn-primary" href="problema/">Vezi problema</a>
+        <a class="btn btn-outline" href="experienta/">Experiența unui elev</a>
       </div>
 
       <div class="scroll-cue" aria-hidden="true">
         <span class="scroll-track"><span class="scroll-thumb"></span></span>
         <span class="scroll-label">Derulează</span>
       </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="cifre">
+      <div class="section-head">
+        <h2 id="cifre">Cifrele proiectului</h2>
+      </div>
+      <dl class="stats">
+        <div data-reveal><dt>elevi chestionați la CNSCM</dt><dd>85</dd></div>
+        <div data-reveal><dt>capitole în aplicația „Bănuț”</dt><dd>6</dd></div>
+        <div data-reveal><dt>lecții de 3–5 minute</dt><dd>22</dd></div>
+        <div data-reveal><dt>întrebări interactive</dt><dd>159</dd></div>
+      </dl>
+      <p>Aplicația rămâne 100% gratuită pentru elevi.</p>
+    </section>
+
+    <section class="section wrap" aria-labelledby="independenta">
+      <div class="section-head">
+        <h2 id="independenta">De ce independența financiară, și nu altă problemă?</h2>
+      </div>
+      <div class="copy">
+        <p>Am ales lipsa independenței financiare a tinerilor pentru că reflectă chiar tendința generației noastre: tot mai mulți elevi își doresc să devină independenți financiar, însă îngrijorările față de viitor sunt mari și foarte răspândite printre colegii noștri, iar educația financiară practică a devenit o necesitate urgentă.</p>
+        <p>Pornim de la un adevăr simplu: <strong>independența financiară vine direct din educație financiară</strong>, iar construcția ei trebuie să înceapă <strong>acum, din liceu</strong>, din trei motive:</p>
+      </div>
+      <ol class="report-grid three">
+        <li class="card goal-card" data-reveal>
+          <span class="goal-number" aria-hidden="true">1</span>
+          <h3>Acum avem o plasă de siguranță.</h3>
+          <p>Locuim cu părinții și nu plătim chirie sau facturi, așa că încă ne permitem să greșim cu sume mici (de exemplu, din alocație) și să învățăm din greșeli fără riscul de a rămâne pe drumuri sau plini de datorii.</p>
+        </li>
+        <li class="card goal-card" data-reveal>
+          <span class="goal-number" aria-hidden="true">2</span>
+          <h3>Acum avem timp să învățăm.</h3>
+          <p>În liceu avem timpul și energia necesare ca să testăm, să punem întrebări și să ne formăm obiceiuri bune înainte de aglomerația din facultate sau de la primul job full-time.</p>
+        </li>
+        <li class="card goal-card" data-reveal>
+          <span class="goal-number" aria-hidden="true">3</span>
+          <h3>Un start bun pentru viitor.</h3>
+          <p>Dacă începem din liceu, tranziția către facultate și piața muncii va fi mult mai ușoară, pentru că vom ști deja „regulile jocului”. Cine învață să fie independent financiar în liceu va rămâne independent și ca adult.</p>
+        </li>
+      </ol>
     </section>
 
     <section class="rule-band" aria-labelledby="regula">
@@ -86,36 +127,21 @@
       </div>
     </section>
 
-    <section class="section wrap" aria-labelledby="propunem">
-      <div class="section-head" data-reveal>
-        <h2 id="propunem">
-          Ce ne propunem
-          <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path class="fill-highlight" d="M15 3l2.6 8.4L26 14l-8.4 2.6L15 25l-2.6-8.4L4 14l8.4-2.6z" stroke="#1B2540" stroke-width="2" stroke-linejoin="round"/></svg>
-        </h2>
-        <p>Patru obiective pentru o educație financiară care chiar ne ajută.</p>
+    <section class="section wrap" aria-labelledby="solutie">
+      <div class="section-head">
+        <h2 id="solutie">Soluția noastră, în două părți</h2>
       </div>
-      <ol class="goal-grid">
-        <li class="card goal-card" data-reveal>
-          <span class="goal-number">1</span>
-          <h3>Înțelegem banii</h3>
-          <p>De unde vin banii, unde se duc și cum facem un buget.</p>
-        </li>
-        <li class="card goal-card" data-reveal>
-          <span class="goal-number">2</span>
-          <h3>Economisim pentru un scop</h3>
-          <p>Punem deoparte pentru ceva concret, pas cu pas.</p>
-        </li>
-        <li class="card goal-card" data-reveal>
-          <span class="goal-number">3</span>
-          <h3>Cumpărăm informat</h3>
-          <p>Comparăm, citim recenziile și vedem prin reclame.</p>
-        </li>
-        <li class="card goal-card" data-reveal>
-          <span class="goal-number">4</span>
-          <h3>Recunoaștem riscurile</h3>
-          <p>Observăm înșelăciunile online și pericolul datoriilor.</p>
-        </li>
-      </ol>
+      <div class="report-grid two">
+        <article class="card goal-card mint" data-reveal>
+          <h3>Aplicația „Bănuț”</h3>
+          <p>O platformă gratuită pe telefon, cu lecții scurte de 3–5 minute și exerciții interactive, prin care elevii învață zilnic în ritmul lor.</p>
+        </article>
+        <article class="card goal-card sky" data-reveal>
+          <h3>Clubul de educație financiară</h3>
+          <p>Un spațiu dedicat în Colegiul Național „Ștefan cel Mare”, cu lecții interactive (conferințe cu specialiști și studenți) și ateliere practice (primul CV și simulări de buget).</p>
+        </article>
+      </div>
+      <a class="btn btn-primary" href="solutia/">Vezi cum funcționează →</a>
     </section>
 
     <section class="banut-section wrap" id="banut" aria-labelledby="banut-titlu">
@@ -134,32 +160,18 @@
         </a>
       </div>
     </section>
-
-    <section class="download-section wrap" id="prezentare" aria-labelledby="prez">
-      <div class="download-band" data-reveal>
-        <div>
-          <h2 id="prez">Prezentarea proiectului</h2>
-          <p>Toate ideile noastre, într-un fișier PowerPoint (.pptx).</p>
-        </div>
-        <!-- The "download" attribute makes the browser save the file instead of trying to open it. -->
-        <a class="btn btn-yellow" href="downloads/Banometru.pptx" download>
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Descarcă .pptx
-        </a>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <span class="brand">banometru<span>.</span></span>
-      <span>Navardi Financial · proiect școlar · <span class="hand">făcut cu pixuri colorate</span></span>
+      <span>Navardis Financial · proiect școlar · <span class="footer-signature">făcut cu pixuri colorate</span></span>
     </div>
   </footer>
 
-  <script src="js/menu.js?v=3"></script>
-  <script src="js/scroll-cue.js?v=3"></script>
-  <script src="js/search.js?v=3"></script>
-  <script src="js/reveal.js?v=3"></script>
+  <script src="js/menu.js?v=4"></script>
+  <script src="js/scroll-cue.js?v=4"></script>
+  <script src="js/search.js?v=4"></script>
+  <script src="js/reveal.js?v=4"></script>
 </body>
 </html>

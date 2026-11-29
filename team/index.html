@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Echipa - Banometru</title>
-  <meta name="description" content="Echipa din spatele proiectului Banometru.">
+  <meta name="description" content="Cinci elevi de la Colegiul Național „Ștefan cel Mare” din Suceava prezintă echipa Navardis Financial și rolurile lor în proiect.">
   <link rel="icon" href="../img/banut-head.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/style.css?v=4">
   <script>document.documentElement.classList.add("has-js");</script>
 </head>
 <body data-root="../">
@@ -21,8 +21,12 @@
     </button>
     <nav class="nav-links" id="nav-links" aria-label="Meniu principal">
       <a href="../">Acasă</a>
-      <a href="../objective/">Obiective</a>
-      <a href="./" aria-current="page">Echipa</a>
+      <a href="../problema/">Problema</a>
+      <a href="../solutia/">Soluția</a>
+      <a href="../experienta/">Un an cu Bănuț</a>
+      <a href="../buget/">Buget</a>
+      <a href="../objective/">Rezultate</a>
+      <a href="../team/" aria-current="page">Echipa</a>
       <span class="nav-divider" aria-hidden="true"></span>
       <a class="nav-banut" href="https://banut-nine.vercel.app/" target="_blank" rel="noopener">
         <img src="../img/banut-head.svg" alt="" width="26" height="30">
@@ -46,65 +50,82 @@
         <path d="M38 34l2 4M34 40h-4" stroke="#2340B8" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
     </div>
+    <p class="lead">Suntem echipa <strong>Navardis</strong>, formată din cinci elevi de la <strong>Colegiul Național „Ștefan cel Mare” din Suceava</strong>, coordonați de profesoara noastră de economie. Ne-am înscris în competiția <strong>Caravana de Educație Financiară</strong> (Banometru – ING Bank România &amp; FNaP ProEdu), fiecare cu responsabilități clare în echipă.</p>
     <section class="card team-brand" data-reveal aria-labelledby="nume-echipa">
-      <img class="team-logo" src="../img/navardi-financial.webp?v=3" width="506" height="474"
-           alt="Logo Navardi Financial: stema Colegiului Național „Ștefan cel Mare” Suceava, cu aripi și monede">
+      <img class="team-logo" src="../img/navardi-financial.webp?v=4" width="506" height="474"
+           alt="Logo Navardis Financial: stema Colegiului Național „Ștefan cel Mare” Suceava, cu aripi și monede">
       <div class="team-brand-text">
         <p class="eyebrow">Numele echipei</p>
-        <h2 id="nume-echipa">Navardi Financial</h2>
+        <h2 id="nume-echipa">Navardis Financial</h2>
         <p class="team-motto">„Banii tăi, viitorul tău!”</p>
       </div>
     </section>
 
     <!-- One <li> per team member. --tilt turns the card a little; --photo-bg colors the photo spot. -->
     <ul class="team-grid">
+      <li class="card member" data-reveal style="--tilt: -1.5deg; --photo-bg: var(--highlight)">
+        <div class="member-photo">[FOTO]</div>
+        <div>
+          <h2>Dănilă Rareș-Dimitrie</h2>
+          <p><strong>Direcția didactică</strong></p>
+          <p>Redactează întrebările aplicației și propune temele pentru club.</p>
+        </div>
+      </li>
       <li class="card member" data-reveal style="--tilt: -0.5deg; --photo-bg: var(--pink)">
         <img class="member-photo" src="../img/team/ungureanu-victor.webp" width="600" height="600" alt="Ungureanu Victor">
         <div>
           <h2>Ungureanu Victor</h2>
-          <p>[ROL ÎN ECHIPĂ]</p>
-        </div>
-      </li>
-      <li class="card member" data-reveal style="--tilt: 1.5deg; --photo-bg: var(--sky)">
-        <img class="member-photo" src="../img/team/prigoreanu-nicolaie.webp" width="600" height="600" alt="Prigoreanu Nicolaie">
-        <div>
-          <h2>Prigoreanu Nicolaie</h2>
-          <p>[ROL ÎN ECHIPĂ]</p>
+          <!-- DE-VERIFICAT: Confirm Victor's financial role. -->
+          <p><strong>Responsabil financiar</strong></p>
+          <p>Gestionează bugetul, achizițiile și fondul de rezervă.</p>
         </div>
       </li>
       <li class="card member" data-reveal style="--tilt: -1deg; --photo-bg: var(--highlight)">
         <img class="member-photo" src="../img/team/tibu-iustin-gabriel.webp" width="600" height="600" alt="Țibu Iustin-Gabriel">
         <div>
           <h2>Țibu Iustin-Gabriel</h2>
-          <p>[ROL ÎN ECHIPĂ]</p>
-        </div>
-      </li>
-      <li class="card member" data-reveal style="--tilt: -1.5deg; --photo-bg: var(--highlight)">
-        <div class="member-photo">[FOTO]</div>
-        <div>
-          <h2>Danila Rares-Dimitrie</h2>
-          <p>[ROL ÎN ECHIPĂ]</p>
+          <p><strong>Responsabil tehnic</strong></p>
+          <p>Dezvoltă și administrează aplicația web „Bănuț”.</p>
         </div>
       </li>
       <li class="card member" data-reveal style="--tilt: 1deg; --photo-bg: var(--mint)">
         <div class="member-photo">[FOTO]</div>
         <div>
-          <h2>Buliga André Rodrigo</h2>
-          <p>[ROL ÎN ECHIPĂ]</p>
+          <!-- DE-VERIFICAT: Confirm the spelling Andre in Buliga's name. -->
+          <h2>Buliga Andre Rodrigo</h2>
+          <!-- DE-VERIFICAT: Confirm Buliga's educational content and research role. -->
+          <p><strong>Conținut educațional și cercetare</strong></p>
+          <p>Analizează sondajele.</p>
+        </div>
+      </li>
+      <li class="card member" data-reveal style="--tilt: 1.5deg; --photo-bg: var(--sky)">
+        <!-- DE-VERIFICAT: Confirm Nicolae in Prigoreanu's photo description. -->
+        <img class="member-photo" src="../img/team/prigoreanu-nicolaie.webp" width="600" height="600" alt="Prigoreanu Nicolae">
+        <div>
+          <!-- DE-VERIFICAT: Confirm Nicolae in Prigoreanu's displayed name. -->
+          <h2>Prigoreanu Nicolae</h2>
+          <p><strong>Promovare și comunicare</strong></p>
+          <p>Se ocupă de afișele din liceu, rețelele sociale și mobilizarea colegilor.</p>
         </div>
       </li>
     </ul>
+    <section class="teacher card panel" aria-labelledby="coordonatoare" data-reveal>
+      <p class="eyebrow">Profesoară coordonatoare</p>
+      <!-- DE-VERIFICAT: Confirm Gianina in the coordinating teacher's name. -->
+      <h2 id="coordonatoare">Prof. Harja Irina Gianina</h2>
+      <p>Profesoară de economie la Colegiul Național „Ștefan cel Mare” din Suceava.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <span class="brand">banometru<span>.</span></span>
-      <span>Navardi Financial · proiect școlar · <span class="hand">făcut cu pixuri colorate</span></span>
+      <span>Navardis Financial · proiect școlar · <span class="footer-signature">făcut cu pixuri colorate</span></span>
     </div>
   </footer>
 
-  <script src="../js/menu.js?v=3"></script>
-  <script src="../js/search.js?v=3"></script>
-  <script src="../js/reveal.js?v=3"></script>
+  <script src="../js/menu.js?v=4"></script>
+  <script src="../js/search.js?v=4"></script>
+  <script src="../js/reveal.js?v=4"></script>
 </body>
 </html>

@@ -1159,6 +1159,478 @@ img.member-photo {
   font-weight: 700;
 }
 
+/* ---------- Project pages: shared layout ---------- */
+
+/* Keep all seven destinations together on a desktop. */
+@media (min-width: 901px) {
+  .nav-links {
+    gap: 2px;
+  }
+  .nav-links > a:not(.nav-banut) {
+    padding-inline: 8px;
+  }
+}
+
+.report-grid, .stats {
+  display: grid;
+  gap: 20px;
+  padding: 0;
+  margin: 24px 0;
+  list-style: none;
+}
+
+.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stats {
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  border-block: var(--border);
+  padding-block: 24px;
+}
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+}
+.stats dd {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 800;
+  color: var(--pen);
+  line-height: 1;
+}
+.copy {
+  max-width: 68ch;
+}
+.copy p + p, .panel > p + p {
+  margin-top: 1em;
+}
+.panel {
+  padding: clamp(20px, 4vw, 48px);
+  margin-block: 28px;
+}
+.mint {
+  background: var(--mint);
+}
+.sky {
+  background: var(--sky);
+}
+.hero .hand {
+  font-size: 32px;
+  margin-top: 18px;
+}
+.footer-signature {
+  font: 600 24px var(--font-hand);
+  color: var(--pen);
+}
+.chips, .chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 0;
+  list-style: none;
+}
+.chips li, .activity-type {
+  background: var(--chip);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.sticker {
+  display: inline-block;
+  background: var(--highlight);
+  border: var(--border);
+  padding: 12px 18px;
+  rotate: -1deg;
+  font-weight: 800;
+  font-size: clamp(22px, 3vw, 34px);
+}
+
+/* ---------- Survey and budget charts ---------- */
+
+/* The key repeats every value so the charts also work without color. */
+.chart {
+  margin: 18px 0;
+  padding: 22px;
+}
+.chart figcaption {
+  font-weight: 700;
+  line-height: 1.25;
+  font-size: 20px;
+}
+.bar-track {
+  display: flex;
+  height: 18px;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: 5px;
+  margin-block: 12px;
+}
+.bar-fill {
+  display: flex;
+  width: 100%;
+  transform-origin: left;
+}
+.bar-fill span, .key-dot {
+  background: var(--color);
+}
+.bar-fill span {
+  flex: var(--value);
+}
+.key-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--ink);
+  margin-right: 6px;
+}
+.chart-key {
+  font-size: 15px;
+  margin: 10px 0;
+}
+.chart small {
+  color: var(--muted);
+}
+.chart p {
+  margin-block: 10px;
+}
+.separate-bars {
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+.separate-bars .bar-track {
+  height: 12px;
+  margin: 3px 0 8px;
+  background: var(--card);
+}
+.has-js .chart .bar-fill, .has-js .saving-bar, .has-js .timeline-step::before {
+  transition: scale var(--reveal-duration) var(--ease-out);
+}
+.has-js .chart:not(.is-visible) .bar-fill {
+  scale: 0 1;
+}
+
+/* ---------- Experience timeline and savings ---------- */
+
+/* Each step draws its part of the line when the reader reaches it. */
+.timeline {
+  padding: 0;
+  list-style: none;
+}
+.timeline-step {
+  position: relative;
+  padding: 0 0 52px 38px;
+}
+.timeline-step::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 8px;
+  width: 3px;
+  background: var(--pen);
+  transform-origin: top;
+}
+.timeline-step::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--highlight);
+  border: 3px solid var(--pen);
+  border-radius: 50%;
+}
+.has-js .timeline-step:not(.is-visible)::before, .has-js .savings:not(.is-visible) .saving-bar {
+  scale: 1 0;
+}
+.step-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 28px;
+  margin-top: 20px;
+  align-items: start;
+}
+.state {
+  background: var(--chip);
+  padding: 16px;
+  border-radius: 12px;
+}
+.state ul {
+  padding: 0;
+  list-style: none;
+}
+.state.during {
+  border: var(--border);
+  background: var(--card);
+}
+.state li + li {
+  margin-top: 6px;
+}
+.before li::before {
+  content: "✗ ";
+  color: var(--red-pen);
+}
+.after li::before {
+  content: "✓ ";
+  color: var(--pen);
+}
+.savings {
+  margin: 0;
+}
+.savings figcaption {
+  font-weight: 700;
+  font-size: 22px;
+}
+.target-line {
+  color: var(--pen);
+  margin-top: 24px;
+}
+.saving-months {
+  position: relative;
+  padding-top: 32px;
+}
+/* The line meets the June column at 1,000 lei, the lower end of the target. */
+.saving-months::before {
+  content: "";
+  position: absolute;
+  inset: 32px 0 auto;
+  border-top: 2px dashed var(--pen);
+}
+.saving-months {
+  display: flex;
+  gap: 1%;
+  list-style: none;
+  margin: 0;
+  padding-inline: 0;
+}
+.saving-months li {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: clamp(11px, 1.5vw, 16px);
+}
+/* The track is the full 1.000 lei height. Bars and their amounts are placed from the
+   bottom, so a 100% bar reaches exactly the dashed target line. */
+.saving-track {
+  position: relative;
+  display: block;
+  height: 160px;
+  margin-bottom: 6px;
+}
+.saving-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--height);
+  background: var(--pen);
+  transform-origin: bottom;
+}
+.has-js .saving-bar {
+  transition-delay: calc(var(--month, 0) * var(--menu-step));
+}
+
+/* The amount is written inside the top of its bar, so it never crosses the dashed target line. */
+.saving-amount {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--height) - 1.4em);
+  font-size: clamp(10px, 1.2vw, 13px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+.saving-prize .saving-amount {
+  color: var(--ink);
+}
+
+/* The optional club prize: an extra yellow column on the same scale, set apart by a gap. */
+.saving-prize {
+  margin-left: 2%;
+  color: var(--muted);
+}
+.saving-prize .saving-bar {
+  background: var(--highlight);
+  border: var(--border);
+}
+.bonus {
+  margin-top: 18px;
+}
+/* The swatch sits inline, so the legend wraps like a normal sentence on narrow screens. */
+.bonus-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  background: var(--highlight);
+  border: var(--border);
+}
+
+/* On phones the bars are too narrow to hold their amounts, so the kept amounts
+   (first, middle, last and the prize) move just above the bars, in dark ink. */
+@media (max-width: 720px) {
+  .saving-amount {
+    bottom: calc(var(--height) + 3px);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .saving-amount.is-minor {
+    display: none;
+  }
+}
+
+/* ---------- Budget tables ---------- */
+
+/* Preserve row labels and units when a table stacks on a phone. */
+.budget-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.budget-table caption {
+  text-align: left;
+  padding-bottom: 18px;
+  font-weight: 600;
+}
+.budget-table td, .budget-table th {
+  padding: 14px;
+  border-bottom: 1px solid var(--muted);
+  text-align: left;
+}
+.budget-table thead {
+  color: var(--paper);
+  background: var(--ink);
+}
+.budget-table .amount {
+  white-space: nowrap;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--pen);
+}
+.budget-table tfoot {
+  background: var(--highlight);
+}
+
+/* ---------- Solution, results and team ---------- */
+
+/* Make targets stand out in the middle of a descriptive sentence. */
+.target-number {
+  color: var(--pen);
+  font-size: clamp(24px, 3vw, 36px);
+}
+.goal-row-body > .hand {
+  color: var(--pen);
+  font-size: 32px;
+}
+.timeline-step h3 {
+  font-size: clamp(26px, 3.6vw, 42px);
+}
+.timeline-step .eyebrow {
+  margin-bottom: 8px;
+}
+.section-head + p + .goal-list {
+  margin-top: 24px;
+}
+.app-mascot ~ .stats {
+  clear: both;
+}
+body:has(.hero-home) .banut-section {
+  padding-bottom: 96px;
+}
+
+
+.app-mascot {
+  float: right;
+  width: clamp(68px, 12vw, 132px);
+  height: auto;
+  margin: 0 0 12px 16px;
+}
+.phone-example {
+  max-width: 440px;
+  margin: 32px auto;
+  padding: 24px;
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  background: var(--paper);
+}
+.phone-example dt {
+  margin-top: 12px;
+  font-weight: 700;
+}
+.phone-example dd {
+  margin: 3px 0 0;
+  color: var(--pen);
+}
+.activities {
+  list-style: none;
+  padding: 0;
+}
+.activities li {
+  padding-block: 20px;
+  border-bottom: var(--border);
+}
+.activities h3 {
+  margin-block: 10px;
+}
+.teacher {
+  background: var(--chip);
+  border-style: dashed;
+}
+.test-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.test-arrow {
+  color: var(--pen);
+  font-size: 28px;
+}
+
+@media (max-width: 720px) {
+  .report-grid, .stats, .step-layout, .team-grid, .test-pair {
+    grid-template-columns: 1fr;
+  }
+  .test-arrow {
+    justify-self: center;
+    rotate: 90deg;
+  }
+  .budget-table, .budget-table caption, .budget-table tbody, .budget-table tfoot,
+  .budget-table tr, .budget-table td, .budget-table th {
+    display: block;
+  }
+  .budget-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .budget-table tr {
+    margin-bottom: 12px;
+    padding: 14px;
+    border: var(--border);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .budget-table td, .budget-table th {
+    border: 0;
+    padding: 3px 0;
+  }
+  .budget-table .amount::after {
+    content: " " attr(data-unit);
+    font-size: 16px;
+  }
+  .budget-table tfoot, .budget-table tfoot tr {
+    background: var(--highlight);
+  }
+}
+
 /* ---------- Animations ---------- */
 
 /* Every hidden starting state below only applies when JS runs (html.has-js),
@@ -1601,6 +2073,18 @@ img.member-photo {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .has-js .chart .bar-fill, .has-js .savings .saving-bar, .has-js .timeline-step::before {
+    scale: none;
+    transition: none;
+  }
+  .has-js .chart:not(.is-visible) .bar-fill,
+  .has-js .savings:not(.is-visible) .saving-bar,
+  .has-js .timeline-step:not(.is-visible)::before { scale: none; }
+
+  .scroll-cue {
+    transition: none;
+  }
+
   .scroll-thumb {
     animation: none;
     transform: translateY(12px);
