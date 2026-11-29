@@ -25,6 +25,30 @@
   --gutter: 24px;
   --border: 2px solid var(--ink);
   --hard-shadow: 5px 5px 0 var(--ink);
+  --hard-shadow-hover: 7px 7px 0 var(--ink);
+
+  /* Motion tokens: one easing curve and a few timings, so every animation feels like one family. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --reveal-distance: 28px;
+  --reveal-step: 90ms;
+  --reveal-duration: 650ms;
+  --number-delay: 150ms;
+  --enter-step: 120ms;
+  --enter-duration: 700ms;
+  --hover-duration: 200ms;
+  --hover-quick: 150ms;
+  --pen-draw-duration: 1400ms;
+  --highlight-delay: 700ms;
+  --highlight-duration: 600ms;
+  --float-distance: 8px;
+  --bob-distance: 10px;
+  --lift: -3px;
+  --number-slide: 30px;
+  --menu-step: 50ms;
+  --menu-duration: 240ms;
+  --menu-distance: 8px;
+  --dialog-duration: 220ms;
 }
 
 /* ---------- Base ---------- */
@@ -101,10 +125,13 @@ p {
   line-height: 1.1;
 }
 
-/* A highlighter stroke behind the lower part of a word. */
+/* A highlighter stroke behind the lower part of a word. Its background is
+   stretched to full width, so the sweep animation can grow it from the left. */
 .hl {
   padding: 0 4px;
   background: linear-gradient(transparent 55%, var(--highlight) 55%, var(--highlight) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 .fill-highlight {
@@ -1132,6 +1159,395 @@ img.member-photo {
   font-weight: 700;
 }
 
+/* ---------- Animations ---------- */
+
+/* Every hidden starting state below only applies when JS runs (html.has-js),
+   so a page without JS still shows all of its content. Motion uses the
+   individual `translate`, `scale` and `rotate` properties, not `transform`,
+   because several elements already have a `transform` (tilts and rotations). */
+
+/* Scroll reveal: elements with data-reveal fade in and slide up. The delay
+   comes from --reveal-index, so siblings appear one after another. */
+.has-js [data-reveal] {
+  opacity: 0;
+  translate: 0 var(--reveal-distance);
+  transition:
+    opacity var(--reveal-duration) var(--ease-out) calc(var(--reveal-index, 0) * var(--reveal-step)),
+    translate var(--reveal-duration) var(--ease-out) calc(var(--reveal-index, 0) * var(--reveal-step)),
+    box-shadow var(--hover-duration) var(--ease-out),
+    rotate var(--hover-duration) var(--ease-out);
+}
+
+/* The "pop" variant grows in with a little overshoot instead of sliding. */
+.has-js [data-reveal="pop"] {
+  translate: none;
+  scale: 0.6;
+  transition:
+    opacity var(--reveal-duration) var(--ease-spring) calc(var(--reveal-index, 0) * var(--reveal-step)),
+    scale var(--reveal-duration) var(--ease-spring) calc(var(--reveal-index, 0) * var(--reveal-step)),
+    box-shadow var(--hover-duration) var(--ease-out),
+    rotate var(--hover-duration) var(--ease-out);
+}
+
+/* JS adds .is-visible when the element scrolls into view. */
+.has-js [data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* Hero entrance: the intro lines rise in one after another on page load. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* "both" keeps the start state during the delay and the end state after it. */
+.has-js .hero .eyebrow,
+.has-js .hero h1,
+.has-js .hero .lead,
+.has-js .hero .button-row,
+.has-js .team-title,
+.has-js .not-found .big-number {
+  animation: rise-in var(--enter-duration) var(--ease-out) both;
+}
+
+.has-js .hero h1 {
+  animation-delay: var(--enter-step);
+}
+
+.has-js .hero .lead {
+  animation-delay: calc(var(--enter-step) * 2);
+}
+
+.has-js .hero .button-row {
+  animation-delay: calc(var(--enter-step) * 3);
+}
+
+/* The highlighter is drawn left to right once the headline is in place. */
+@keyframes highlight-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.has-js .hl {
+  background-size: 0% 100%;
+  animation: highlight-sweep var(--highlight-duration) var(--ease-out) var(--highlight-delay) both;
+}
+
+/* Doodles hover gently. The second one uses a different speed and phase,
+   so the two never move in step. */
+@keyframes doodle-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 calc(var(--float-distance) * -1);
+  }
+}
+
+.doodle {
+  animation: doodle-float 6s ease-in-out infinite;
+}
+
+.doodle + .doodle {
+  animation-duration: 7.5s;
+  animation-delay: -3s;
+}
+
+/* The pen draws the outline: a dash the length of the stroke, shifted off-screen, slides back. */
+@keyframes pen-draw {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fill-in {
+  from {
+    fill-opacity: 0;
+  }
+  to {
+    fill-opacity: 1;
+  }
+}
+
+.has-js .doodle path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: pen-draw var(--pen-draw-duration) ease-out both;
+}
+
+/* The filled shape fades in after its outline is drawn. */
+.has-js .doodle .fill-highlight {
+  animation:
+    pen-draw var(--pen-draw-duration) ease-out both,
+    fill-in 800ms ease-out 900ms both;
+}
+
+/* Formula result: after it pops in, it gives one small wiggle around its resting tilt.
+   The rotation is the separate `rotate` property, so the -1.5deg in `transform` is kept. */
+@keyframes result-wiggle {
+  0% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: 3deg;
+  }
+  60% {
+    rotate: -2deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+.formula .result.is-visible {
+  animation: result-wiggle 600ms ease-in-out calc(var(--reveal-index, 0) * var(--reveal-step) + var(--reveal-duration));
+}
+
+/* Hover lift for cards: they rise a little and get a bigger hard shadow.
+   The rule for hover-in has no stagger delay, so it reacts at once. */
+.goal-card,
+.member {
+  transition:
+    translate var(--hover-duration) var(--ease-out),
+    rotate var(--hover-duration) var(--ease-out),
+    box-shadow var(--hover-duration) var(--ease-out);
+}
+
+.card.goal-card:hover,
+.card.member:hover {
+  translate: var(--lift) var(--lift);
+  box-shadow: var(--hard-shadow-hover);
+  transition:
+    translate var(--hover-duration) var(--ease-out),
+    rotate var(--hover-duration) var(--ease-out),
+    box-shadow var(--hover-duration) var(--ease-out);
+}
+
+/* A tilted member card straightens on hover. Its tilt is in `transform`, and
+   this `rotate` cancels it out, so the existing transform is not changed. */
+.card.member:hover {
+  rotate: calc(var(--tilt, 0deg) * -1);
+}
+
+/* Buttons: colour and shadow ease, and a press pushes the button down. */
+.btn {
+  transition:
+    background-color var(--hover-duration) ease,
+    color var(--hover-duration) ease,
+    box-shadow var(--hover-duration) ease,
+    translate var(--hover-duration) var(--ease-out);
+}
+
+.btn:active {
+  translate: 0 2px;
+}
+
+/* The arrow in the primary button moves right on hover. */
+.btn-primary svg {
+  transition: translate var(--hover-duration) var(--ease-out);
+}
+
+.btn-primary:hover svg {
+  translate: 4px 0;
+}
+
+/* Navigation pills and the search button ease their background and shadow. */
+.nav-links > a:not(.nav-banut),
+.nav-banut,
+.search-open {
+  transition:
+    background-color var(--hover-duration) ease,
+    box-shadow var(--hover-duration) ease;
+}
+
+/* Bănuț waves when its pill is hovered. The image is rotated from its bottom edge. */
+@keyframes banut-wave {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 14deg;
+  }
+  50% {
+    rotate: -10deg;
+  }
+  75% {
+    rotate: 6deg;
+  }
+}
+
+.nav-banut img {
+  transform-origin: 50% 100%;
+}
+
+.nav-banut:hover img {
+  animation: banut-wave 700ms ease-in-out;
+}
+
+/* Search chips and results change background quickly. */
+.search-chip,
+.search-result {
+  transition: background-color var(--hover-quick) ease;
+}
+
+/* Bănuț mascot: an idle bob that never stops. */
+@keyframes banut-bob {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 calc(var(--bob-distance) * -1);
+  }
+}
+
+/* Hovering the card adds a single wiggle on top of the bob. Both names are listed,
+   so the bob keeps running while the wiggle plays. */
+@keyframes banut-wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 7deg;
+  }
+  50% {
+    rotate: -6deg;
+  }
+  75% {
+    rotate: 3deg;
+  }
+}
+
+.banut-mascot {
+  animation: banut-bob 3.2s ease-in-out infinite alternate;
+}
+
+.banut-card:hover .banut-mascot {
+  animation:
+    banut-bob 3.2s ease-in-out infinite alternate,
+    banut-wiggle 800ms ease-in-out;
+}
+
+/* The handwritten "încearcă-l!" note breathes gently to draw the eye. */
+@keyframes hand-pulse {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.06;
+  }
+}
+
+.banut-card .hand {
+  animation: hand-pulse 2s ease-in-out infinite alternate;
+}
+
+/* Search dialog: it drops in and grows slightly, and the backdrop fades in. */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.search-dialog[open] {
+  animation: dialog-in var(--dialog-duration) var(--ease-out) both;
+}
+
+.search-dialog[open]::backdrop {
+  animation: backdrop-in 200ms ease-out both;
+}
+
+/* Mobile menu: each item slides down and fades in, one after another (up to six items). */
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--menu-distance) * -1);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.has-js .nav-links.is-open > * {
+  animation: menu-item-in var(--menu-duration) var(--ease-out) both;
+  animation-delay: calc(var(--menu-index, 0) * var(--menu-step));
+}
+
+.has-js .nav-links.is-open > *:nth-child(1) {
+  --menu-index: 0;
+}
+
+.has-js .nav-links.is-open > *:nth-child(2) {
+  --menu-index: 1;
+}
+
+.has-js .nav-links.is-open > *:nth-child(3) {
+  --menu-index: 2;
+}
+
+.has-js .nav-links.is-open > *:nth-child(4) {
+  --menu-index: 3;
+}
+
+.has-js .nav-links.is-open > *:nth-child(5) {
+  --menu-index: 4;
+}
+
+.has-js .nav-links.is-open > *:nth-child(6) {
+  --menu-index: 5;
+}
+
+/* Objectives: the big row number slides in from the left, a moment after its row appears. */
+.goal-row-number {
+  transition:
+    translate var(--reveal-duration) var(--ease-out) var(--number-delay),
+    opacity var(--reveal-duration) var(--ease-out) var(--number-delay);
+}
+
+.has-js .goal-row[data-reveal] .goal-row-number {
+  opacity: 0;
+  translate: calc(var(--number-slide) * -1) 0;
+}
+
+.has-js .goal-row.is-visible .goal-row-number {
+  opacity: 1;
+  translate: 0 0;
+}
+
 /* ---------- Phones and small tablets ---------- */
 
 @media (max-width: 900px) {
@@ -1192,5 +1608,75 @@ img.member-photo {
 
   .suggestion:hover {
     transform: none;
+  }
+
+  /* Reduced motion: no slides, pops, loops or wiggles. Everything shows in its final state.
+     These selectors match the ones above, so each rule here wins over the animated one. */
+  .has-js [data-reveal],
+  .has-js [data-reveal="pop"] {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    transition: none;
+  }
+
+  .has-js .goal-row[data-reveal] .goal-row-number,
+  .has-js .goal-row.is-visible .goal-row-number,
+  .goal-row-number {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .has-js .hero .eyebrow,
+  .has-js .hero h1,
+  .has-js .hero .lead,
+  .has-js .hero .button-row,
+  .has-js .team-title,
+  .has-js .not-found .big-number,
+  .has-js .hl,
+  .doodle,
+  .doodle + .doodle,
+  .has-js .doodle path,
+  .has-js .doodle .fill-highlight,
+  .formula .result.is-visible,
+  .banut-mascot,
+  .banut-card:hover .banut-mascot,
+  .banut-card .hand,
+  .nav-banut:hover img,
+  .search-dialog[open],
+  .search-dialog[open]::backdrop,
+  .has-js .nav-links.is-open > * {
+    animation: none;
+  }
+
+  /* The highlighter is fully drawn, and the pen drawing shows the finished doodle. */
+  .has-js .hl {
+    background-size: 100% 100%;
+  }
+
+  .has-js .doodle path {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+
+  /* Hover lifts and presses: no movement. */
+  .card.goal-card:hover,
+  .card.member:hover,
+  .btn:active,
+  .btn-primary:hover svg {
+    translate: none;
+  }
+
+  .card.goal-card,
+  .card.member,
+  .btn,
+  .btn-primary svg,
+  .nav-links > a:not(.nav-banut),
+  .nav-banut,
+  .search-open,
+  .search-chip,
+  .search-result {
+    transition: none;
   }
 }
