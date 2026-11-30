@@ -5,13 +5,13 @@
 // Every place search can find. "path" starts from the site root, without a leading "/".
 // When you add or rename something on the site, update this list too.
 const SEARCH_ENTRIES = [
-  { kind: "Pagină", badge: "A", title: "Acasă", path: "", text: "Navardis Financial. Educație financiară pentru liceeni, independență financiară și regula de aur: venit minus cheltuieli egal economii." },
+  { kind: "Pagină", badge: "A", title: "Acasă", path: "", text: "Navardi Financial. Educație financiară pentru liceeni, independență financiară și regula de aur: venit minus cheltuieli egal economii." },
   { kind: "Pagină", badge: "P", title: "Problema", path: "problema/", text: "Sondajul celor 85 de elevi, șomajul tinerilor și cele cinci lipsuri care îngreunează independența financiară." },
   { kind: "Pagină", badge: "S", title: "Soluția", path: "solutia/", text: "Aplicația gratuită Bănuț, cele șase capitole de învățare și Clubul de educație financiară din liceu." },
   { kind: "Pagină", badge: "E", title: "Un an cu Bănuț", path: "experienta/", text: "Experiența ipotetică a unui elev: de la cheltuieli fără evidență la CV, job legal și economii." },
   { kind: "Pagină", badge: "B", title: "Bugetul proiectului", path: "buget/", text: "Sprijinul liceului, resurse, costuri de lansare și costuri lunare. Buget de 4.500 euro, aproximativ 22.500 lei." },
   { kind: "Pagină", badge: "R", title: "Cum măsurăm rezultatele", path: "objective/", text: "Trei factori de succes: implicarea elevilor, creșterea cunoștințelor și schimbarea obiceiurilor." },
-  { kind: "Pagină", badge: "E", title: "Echipa noastră", path: "team/", text: "Navardis Financial: cinci elevi, rolurile lor și profesoara coordonatoare." },
+  { kind: "Pagină", badge: "E", title: "Echipa noastră", path: "team/", text: "Navardi Financial: cinci elevi, rolurile lor și profesoara coordonatoare." },
 
   { kind: "Lipsa 1", badge: "1", color: "var(--highlight)", title: "Să ai un venit propriu", path: "problema/#lipsa-1", text: "Primul job, CV fără experiență, salariul brut și net, munca legală cu contract." },
   { kind: "Lipsa 2", badge: "2", color: "var(--highlight)", title: "Să știi cât valorează timpul tău", path: "problema/#lipsa-2", text: "Timpul este resursa liceenilor: ore de muncă, abilități utile și timpul pierdut pe telefon." },
